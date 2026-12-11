@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiais · Prof. Luís Alves da Costa · ESMP</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23cfe3f7'/%3E%3Ctext x='32' y='42' font-size='26' text-anchor='middle' font-family='Georgia' fill='%23345'%3ELAC%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --fundo:#f7f5f0; --cartao:#ffffff; --texto:#2f3a45; --suave:#6b7785; --linha:#e6e1d8;
+    --azul:#cfe3f7; --verde:#d4eedd; --rosa:#f6d8de; --lilas:#e3dbf3; --amarelo:#f8ecc4; --pessego:#fadfcc; --cinza:#e8eaee;
+    --acento:#4d7fae;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  .grelha.um{grid-template-columns:1fr}
+  body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;background:var(--fundo);color:var(--texto);line-height:1.45}
+  header{background:linear-gradient(135deg,var(--azul),var(--lilas) 55%,var(--rosa));padding:28px 20px 22px;border-bottom:1px solid var(--linha)}
+  .topo{max-width:1100px;margin:0 auto}
+  .escola{font-size:.85rem;letter-spacing:.06em;text-transform:uppercase;color:#4a5866}
+  h1{margin:.2em 0 .1em;font-family:Georgia,"Times New Roman",serif;font-weight:600;font-size:clamp(1.5rem,3.6vw,2.2rem)}
+  .prof{color:#4a5866}
+  .voltar{display:inline-block;margin-top:10px;font-size:.9rem;color:var(--texto);background:#ffffffa8;padding:5px 12px;border-radius:999px;text-decoration:none}
+  .voltar:hover{background:#fff}
+  main{max-width:1100px;margin:0 auto;padding:20px}
+  .ferramentas{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+  #procura{flex:1 1 260px;padding:11px 14px;border:1px solid var(--linha);border-radius:12px;font-size:1rem;background:#fff}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chip{border:1px solid var(--linha);background:#fff;border-radius:999px;padding:6px 12px;font-size:.88rem;cursor:pointer;color:var(--texto)}
+  .chip[aria-pressed="true"]{background:var(--acento);color:#fff;border-color:var(--acento)}
+  .grelha{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+  .repo{background:var(--cartao);border:1px solid var(--linha);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+  .repo-cab{padding:14px 16px 10px}
+  .etiqueta{display:inline-block;font-size:.72rem;text-transform:uppercase;letter-spacing:.05em;padding:3px 9px;border-radius:999px;color:#3d4955}
+  .repo h2{font-size:1.08rem;margin:.45em 0 .15em;word-break:break-word}
+  .repo h2 a{color:var(--texto);text-decoration:none}
+  .repo h2 a:hover{text-decoration:underline}
+  .desc{font-size:.9rem;color:var(--suave);margin:0}
+  .meta{font-size:.78rem;color:var(--suave);margin-top:6px}
+  .aviso{font-size:.82rem;background:var(--amarelo);padding:6px 10px;border-radius:8px;margin-top:8px}
+  ul.lista{list-style:none;margin:0;padding:4px 8px 12px;border-top:1px solid var(--linha)}
+  ul.lista li{display:flex;align-items:center;gap:6px;padding:2px 0}
+  ul.lista a.f{flex:1;display:block;padding:7px 8px;border-radius:9px;color:var(--texto);text-decoration:none;font-size:.93rem;word-break:break-word}
+  ul.lista a.f:hover{background:var(--fundo)}
+  ul.lista a.f small{display:block;color:var(--suave);font-size:.74rem}
+  .copiar{border:none;background:transparent;cursor:pointer;font-size:.8rem;color:var(--suave);padding:6px 8px;border-radius:8px;white-space:nowrap}
+  .copiar:hover{background:var(--fundo);color:var(--texto)}
+  .vazio{padding:40px;text-align:center;color:var(--suave)}
+  footer{max-width:1100px;margin:10px auto 30px;padding:0 20px;font-size:.8rem;color:var(--suave)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--texto);color:#fff;padding:9px 16px;border-radius:10px;font-size:.9rem;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.ver{opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="topo">
+    <div class="escola">Escola Secundária Marquês de Pombal</div>
+    <h1 id="titulo">Materiais das aulas</h1>
+    <div class="prof">Prof. Luís Alves da Costa</div>
+    <a class="voltar" id="voltar" href="/" hidden>← Todos os materiais</a>
+  </div>
+</header>
+
+<main>
+  <div class="ferramentas">
+    <input id="procura" type="search" placeholder="Procurar um ficheiro ou tema…" aria-label="Procurar">
+    <div class="chips" id="chips"></div>
+  </div>
+  <div class="grelha" id="grelha"><div class="vazio">A carregar…</div></div>
+</main>
+
+<footer id="rodape"></footer>
+<div class="toast" id="toast">Ligação copiada</div>
+
+<script>
+// Grupos e cores (pastel). Um repositório novo que não esteja aqui aparece em «Outros».
+const GRUPOS = {
+  "12-PIE-PMA":   ["Matemática · 12.º PIE-PMA", "--azul"],
+  "turma-pie-pma":["Matemática · 12.º PIE-PMA", "--azul"],
+  "11PMA-PMM":    ["Matemática · 11.º PMA/PMM", "--verde"],
+  "UFCD7-STC7":   ["EFA · STC7 Saberes Fundamentais", "--pessego"],
+  "tutoriais":    ["Formação e tutoriais", "--lilas"],
+  "TIC-26-27.13-Inteligencia-Artificial-na-Educacao": ["Formação e tutoriais", "--lilas"],
+  "De-Natura-Sonoris": ["Projetos", "--rosa"],
+  "Projeto-Fisica":    ["Projetos", "--rosa"],
+};
+const grupoDe = r => GRUPOS[r] || ["Outros", "--cinza"];
+
+const $ = id => document.getElementById(id);
+const segmentos = location.pathname.split("/").filter(Boolean);
+// Em luis-alves-costa.github.io/ → todos; em luis-alves-costa.github.io/REPO/ → só esse repositório
+const repoAtual = (segmentos.length && !/\.html?$/i.test(segmentos[0])) ? decodeURIComponent(segmentos[0]) : null;
+
+const urlDe = (repo, caminho) =>
+  `${location.origin}/${encodeURIComponent(repo)}/` + caminho.split("/").map(encodeURIComponent).join("/");
+
+function nomeBonito(caminho){
+  const partes = caminho.split("/");
+  const f = partes.pop();
+  if (/^index\.html?$/i.test(f)) return {nome: "Página inicial", pasta: partes.join(" / ")};
+  return {nome: f.replace(/\.html?$/i, "").replace(/_/g, " ").replace(/\s+/g, " ").trim(), pasta: partes.join(" / ")};
+}
+const dataPT = d => d ? new Date(d + "T12:00:00").toLocaleDateString("pt-PT", {day:"numeric", month:"long", year:"numeric"}) : "";
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+let dados = [], filtroGrupo = "Todos";
+
+function desenhar(){
+  const termo = $("procura").value.trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  let html = "";
+  for (const r of dados){
+    if (repoAtual && r.repo !== repoAtual) continue;
+    const [grupo, cor] = grupoDe(r.repo);
+    if (!repoAtual && filtroGrupo !== "Todos" && grupo !== filtroGrupo) continue;
+    // na página de um repositório não se lista a própria página inicial
+    let fich = r.ficheiros.filter(c => !(repoAtual && /^index\.html?$/i.test(c)));
+    const bateRepo = !termo || norm(r.repo + " " + r.descricao + " " + grupo).includes(termo);
+    if (termo && !bateRepo) fich = fich.filter(c => norm(c).includes(termo));
+    if (termo && !bateRepo && !fich.length) continue;
+    const itens = fich.map(c => {
+      const {nome, pasta} = nomeBonito(c);
+      const u = urlDe(r.repo, c);
+      return `<li><a class="f" href="${u}" target="_blank" rel="noopener">${esc(nome)}${pasta ? `<small>${esc(pasta)}</small>` : ""}</a>
+              <button class="copiar" data-url="${u}" title="Copiar a ligação (para o Classroom)">Copiar ligação</button></li>`;
+    }).join("");
+    html += `<section class="repo">
+      <div class="repo-cab">
+        <span class="etiqueta" style="background:var(${cor})">${esc(grupo)}</span>
+        <h2><a href="${location.origin}/${encodeURIComponent(r.repo)}/">${esc(r.repo)}</a></h2>
+        <p class="desc">${esc(r.descricao)}</p>
+        <div class="meta">${fich.length} ficheiro${fich.length === 1 ? "" : "s"} · atualizado a ${dataPT(r.atualizado)}</div>
+        ${r.pages ? "" : `<div class="aviso">Este repositório ainda não está publicado no GitHub Pages: as ligações vão dar erro até se ativar.</div>`}
+      </div>
+      ${itens ? `<ul class="lista">${itens}</ul>` : ""}
+    </section>`;
+  }
+  $("grelha").innerHTML = html || `<div class="vazio">Nada encontrado.</div>`;
+}
+
+function chips(){
+  if (repoAtual) { $("chips").hidden = true; return; }
+  const grupos = ["Todos", ...new Set(dados.map(r => grupoDe(r.repo)[0]))];
+  $("chips").innerHTML = grupos.map(g => `<button class="chip" aria-pressed="${g === filtroGrupo}">${esc(g)}</button>`).join("");
+}
+
+$("chips").addEventListener("click", e => {
+  if (!e.target.matches(".chip")) return;
+  filtroGrupo = e.target.textContent; chips(); desenhar();
+});
+$("procura").addEventListener("input", desenhar);
+$("grelha").addEventListener("click", async e => {
+  const b = e.target.closest(".copiar"); if (!b) return;
+  try { await navigator.clipboard.writeText(b.dataset.url); } catch { prompt("Copia esta ligação:", b.dataset.url); return; }
+  $("toast").classList.add("ver"); setTimeout(() => $("toast").classList.remove("ver"), 1400);
+});
+
+fetch("/ficheiros.json", {cache: "no-cache"})
+  .then(r => r.json())
+  .then(j => {
+    dados = j.repositorios || [];
+    if (repoAtual){
+      const r = dados.find(x => x.repo === repoAtual);
+      $("titulo").textContent = r ? (r.descricao || r.repo) : repoAtual;
+      document.title = `${repoAtual} · Prof. Luís Alves da Costa`;
+      $("voltar").hidden = false;
+      $("grelha").classList.add("um");
+    }
+    $("rodape").textContent = `Lista atualizada automaticamente a ${dataPT(j.gerado)}.`;
+    chips(); desenhar();
+  })
+  .catch(() => { $("grelha").innerHTML = `<div class="vazio">Não foi possível carregar a lista de materiais. Tenta recarregar a página.</div>`; });
+</script>
+</body>
+</html>
