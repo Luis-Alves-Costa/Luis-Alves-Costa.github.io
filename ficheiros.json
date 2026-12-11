@@ -1,0 +1,119 @@
+{
+ "gerado": "2026-12-11",
+ "dono": "Luis-Alves-Costa",
+ "repositorios": [
+  {
+   "repo": "UFCD7-STC7",
+   "descricao": "Recursos da Unidade STC7 \"Saberes Fundamentais\"",
+   "pages": true,
+   "atualizado": "2026-12-10",
+   "ficheiros": [
+    "index.html",
+    "cartao_digital_formando_rvcc_classroom.html",
+    "modelo_padrao_curso_EFA_cabecalho.html",
+    "MT-STC7DR4-20261107-LEISMODE.html",
+    "quiz-pensamentos_1.html",
+    "referencial-STC7.html",
+    "saberes_fundamentais_&_futebol.html",
+    "Saberes_fundamentais_e_Futebol.html",
+    "STC7_EFA_Introducao.html",
+    "tipos_de_pensamento_2.html",
+    "UFCD7_Criterios_de_Divisibilidade.html",
+    "UFCD7_Numeros_Primos_Atomos.html",
+    "UFCD7_Numeros_Primos_e_Encriptacao.html",
+    "UFCD7_Problemas_de_Fermi.html"
+   ]
+  },
+  {
+   "repo": "TIC-26-27.13-Inteligencia-Artificial-na-Educacao",
+   "descricao": "TIC 26/27.13 - Inteligência Artificial na Educação · Instrumentos HTML5 (Avaliação TED Talk · P5 Probabilidade)",
+   "pages": false,
+   "atualizado": "2026-12-09",
+   "ficheiros": [
+    "Avaliacao_TED_Talk_Probabilidade.html"
+   ]
+  },
+  {
+   "repo": "turma-pie-pma",
+   "descricao": "Turma 12.º PIE-PMA · Módulo P5 Probabilidade · Avaliação TED Talk",
+   "pages": true,
+   "atualizado": "2026-12-09",
+   "ficheiros": [
+    "index.html",
+    "TIC 26-27.13 - Inteligência Artificial na Educação/Avaliacao_TED_Talk_Probabilidade.html"
+   ]
+  },
+  {
+   "repo": "11PMA-PMM",
+   "descricao": "11.º ano dos cursos profissionais de Mecatrónica Automóvel e Mecatrónica de Motocilcos",
+   "pages": true,
+   "atualizado": "2026-11-30",
+   "ficheiros": [
+    "A_chinchila_independente_e_a_montanha_das_funcoes.html",
+    "Flash_Consentimento_EE_11PMA-PMM.html",
+    "Flash_Leitura_Lexical_11PMA-PMM.html",
+    "Léxico – Generalidades sobre Funções – 4Linguas.html",
+    "P4_Aula2_Lexico_Funcoes.html",
+    "P4_Aula2_MiniTeste_Funcoes.html",
+    "P4_Aula2_Plano_de_Aula.html",
+    "P4_Aula2_Texto_Apoio_Zeros_Monotonia.html",
+    "P4_MiniTeste_Funcoes.html",
+    "P4_Texto_Apoio_Funcoes.html",
+    "Prova_P4_Lexico_Generalidades_Funcoes.html",
+    "Teste_P3_Geometria_Analitica.html"
+   ]
+  },
+  {
+   "repo": "tutoriais",
+   "descricao": "Guiões de trabalho em Inteligência Aumentada",
+   "pages": true,
+   "atualizado": "2026-11-29",
+   "ficheiros": [
+    "index.html",
+    "A_Andreia_ja_sabe_fazer_sozinha_final.html",
+    "A_Sonia_ja_sabe_fazer_sozinha.html",
+    "Do ficheiro ao site_ publicar no GitHub — guia visual.html",
+    "instalar-o-claude-guia-visual.html",
+    "Programar o site no Classroom — guia visual.html"
+   ]
+  },
+  {
+   "repo": "De-Natura-Sonoris",
+   "descricao": "Prokofiev, Concerto n.º 3, Finale: mãos virtuais ao piano (uso escolar)",
+   "pages": true,
+   "atualizado": "2026-11-27",
+   "ficheiros": [
+    "index.html",
+    "Prokofiev_Finale_Maos_v7_leve.html"
+   ]
+  },
+  {
+   "repo": "Projeto-Fisica",
+   "descricao": "Modelos de Física Química",
+   "pages": true,
+   "atualizado": "2026-11-24",
+   "ficheiros": [
+    "bengalas-centro-de-massa-Andreia.html"
+   ]
+  },
+  {
+   "repo": "12-PIE-PMA",
+   "descricao": "Turma 12.º ano dos Cursos Profissionais de Eletricidade e Mecatrónica",
+   "pages": true,
+   "atualizado": "2026-11-24",
+   "ficheiros": [
+    "Flash_Consentimento_EE_12PIE-PMA.html",
+    "Flash_Leitura_Lexical_12PIE-PMA.html",
+    "Lexico_P5_Probabilidade.html",
+    "modelo_cabecalho_Matematica_PIE-PMA.html",
+    "P6_MiniTeste_Taxa_Media_Variacao.html",
+    "P6_Texto_Apoio_Taxa_Media_Variacao.html",
+    "P6_TVI_Glossario.html",
+    "P6_TVI_MiniTeste.html",
+    "P6_TVI_Texto_Apoio.html",
+    "ProForma_Carimbo_Selo_LAC.html",
+    "Teste_Probabilidade_12PIE-PMA.html"
+   ]
+  }
+ ]
+}
