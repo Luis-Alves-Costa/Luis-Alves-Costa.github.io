@@ -1,0 +1,45 @@
+name: Atualizar e publicar o índice
+
+on:
+  schedule:
+    - cron: "17 * * * *"   # de hora a hora
+  workflow_dispatch:         # botão «Run workflow» para atualizar já
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Gerar a lista de ficheiros
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/gerar_lista.py
+
+      - name: Guardar a lista no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ficheiros.json
+          git diff --cached --quiet || (git commit -m "Atualizar lista de ficheiros [skip ci]" && git push)
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4
