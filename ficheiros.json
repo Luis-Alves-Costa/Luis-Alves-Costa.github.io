@@ -1,7 +1,28 @@
 {
- "gerado": "2026-12-11",
+ "gerado": "2026-12-12",
  "dono": "Luis-Alves-Costa",
  "repositorios": [
+  {
+   "repo": "12-PIE-PMA",
+   "descricao": "Turma 12.º ano dos Cursos Profissionais de Eletricidade e Mecatrónica",
+   "pages": true,
+   "atualizado": "2026-12-11",
+   "ficheiros": [
+    "index.html",
+    "Flash_Consentimento_EE_12PIE-PMA.html",
+    "Flash_Leitura_Lexical_12PIE-PMA.html",
+    "Lexico_P5_Probabilidade.html",
+    "modelo_cabecalho_Matematica_PIE-PMA.html",
+    "P6_Da_Taxa_Media_a_Derivada.html",
+    "P6_MiniTeste_Taxa_Media_Variacao.html",
+    "P6_Texto_Apoio_Taxa_Media_Variacao.html",
+    "P6_TVI_Glossario.html",
+    "P6_TVI_MiniTeste.html",
+    "P6_TVI_Texto_Apoio.html",
+    "ProForma_Carimbo_Selo_LAC.html",
+    "Teste_Probabilidade_12PIE-PMA.html"
+   ]
+  },
   {
    "repo": "TIC-26-27.13-Inteligencia-Artificial-na-Educacao",
    "descricao": "TIC 26/27.13 - Inteligência Artificial na Educação · Instrumentos HTML5 (Avaliação TED Talk · P5 Probabilidade)",
@@ -20,26 +41,6 @@
    "ficheiros": [
     "index.html",
     "bengalas-centro-de-massa-Andreia.html"
-   ]
-  },
-  {
-   "repo": "12-PIE-PMA",
-   "descricao": "Turma 12.º ano dos Cursos Profissionais de Eletricidade e Mecatrónica",
-   "pages": true,
-   "atualizado": "2026-12-11",
-   "ficheiros": [
-    "index.html",
-    "Flash_Consentimento_EE_12PIE-PMA.html",
-    "Flash_Leitura_Lexical_12PIE-PMA.html",
-    "Lexico_P5_Probabilidade.html",
-    "modelo_cabecalho_Matematica_PIE-PMA.html",
-    "P6_MiniTeste_Taxa_Media_Variacao.html",
-    "P6_Texto_Apoio_Taxa_Media_Variacao.html",
-    "P6_TVI_Glossario.html",
-    "P6_TVI_MiniTeste.html",
-    "P6_TVI_Texto_Apoio.html",
-    "ProForma_Carimbo_Selo_LAC.html",
-    "Teste_Probabilidade_12PIE-PMA.html"
    ]
   },
   {
