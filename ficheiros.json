@@ -1,7 +1,50 @@
 {
- "gerado": "2026-12-13",
+ "gerado": "2026-12-14",
  "dono": "Luis-Alves-Costa",
  "repositorios": [
+  {
+   "repo": "Filosofia-em-Portugal",
+   "descricao": "Filosofia em Portugal · Matias Aires, Azevedo Fortes · Prof. Luís Alves da Costa",
+   "pages": true,
+   "atualizado": "2026-12-13",
+   "ficheiros": [
+    "index.html",
+    "Azevedo Fortes — Un projet cartesien-9-dezembro.html",
+    "Matias Aires — Convergencias.html"
+   ]
+  },
+  {
+   "repo": "tutoriais",
+   "descricao": "Guiões de trabalho em Inteligência Aumentada",
+   "pages": true,
+   "atualizado": "2026-12-13",
+   "ficheiros": [
+    "index.html",
+    "A_Andreia_ja_sabe_fazer_sozinha_final.html",
+    "A_Sonia_ja_sabe_fazer_sozinha.html",
+    "Do ficheiro ao site_ publicar no GitHub — guia visual.html",
+    "instalar-o-claude-guia-visual.html",
+    "Programar o site no Classroom — guia visual.html",
+    "Tutorial-Wolfram-Demonstrations.html"
+   ]
+  },
+  {
+   "repo": "coruja-de-durer",
+   "descricao": "A coruja de Dürer — Observar corujas em Portugal · Prof. Luís Alves da Costa · ESMP",
+   "pages": true,
+   "atualizado": "2026-12-13",
+   "ficheiros": [
+    "index.html",
+    "A coruja de Dürer — Observar corujas em Portugal.html"
+   ]
+  },
+  {
+   "repo": "coruja-das-torres",
+   "descricao": "Projeto de observação da espécie ameaçada da \"Coruja das Torres\"",
+   "pages": false,
+   "atualizado": "2026-12-13",
+   "ficheiros": []
+  },
   {
    "repo": "12-PIE-PMA",
    "descricao": "Turma 12.º ano dos Cursos Profissionais de Eletricidade e Mecatrónica",
@@ -94,20 +137,6 @@
    "ficheiros": [
     "index.html",
     "TIC 26-27.13 - Inteligência Artificial na Educação/Avaliacao_TED_Talk_Probabilidade.html"
-   ]
-  },
-  {
-   "repo": "tutoriais",
-   "descricao": "Guiões de trabalho em Inteligência Aumentada",
-   "pages": true,
-   "atualizado": "2026-11-29",
-   "ficheiros": [
-    "index.html",
-    "A_Andreia_ja_sabe_fazer_sozinha_final.html",
-    "A_Sonia_ja_sabe_fazer_sozinha.html",
-    "Do ficheiro ao site_ publicar no GitHub — guia visual.html",
-    "instalar-o-claude-guia-visual.html",
-    "Programar o site no Classroom — guia visual.html"
    ]
   },
   {
