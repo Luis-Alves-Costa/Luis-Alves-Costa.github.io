@@ -1,7 +1,25 @@
 {
- "gerado": "2026-12-14",
+ "gerado": "2026-12-15",
  "dono": "Luis-Alves-Costa",
  "repositorios": [
+  {
+   "repo": "Avaliacao-Geral",
+   "descricao": "Grelha de Avaliação",
+   "pages": false,
+   "atualizado": "2026-12-14",
+   "ficheiros": [
+    "Mapa_Curricular_Avaliacao_ESMP_7.html"
+   ]
+  },
+  {
+   "repo": "Avaliacao",
+   "descricao": "",
+   "pages": false,
+   "atualizado": "2026-12-14",
+   "ficheiros": [
+    "Mapa_Curricular_Avaliacao_ESMP_7.html"
+   ]
+  },
   {
    "repo": "Filosofia-em-Portugal",
    "descricao": "Filosofia em Portugal · Matias Aires, Azevedo Fortes · Prof. Luís Alves da Costa",
