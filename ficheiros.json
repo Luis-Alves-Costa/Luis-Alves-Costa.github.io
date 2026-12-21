@@ -3,6 +3,16 @@
  "dono": "Luis-Alves-Costa",
  "repositorios": [
   {
+   "repo": "Natal",
+   "descricao": "Mãozinhas de Natal: piano animado com som de celesta (versão de Natal e versão da formação TIC 26/27.13)",
+   "pages": true,
+   "atualizado": "2026-12-21",
+   "ficheiros": [
+    "index.html",
+    "formacao.html"
+   ]
+  },
+  {
    "repo": "12-PIE-PMA",
    "descricao": "Turma 12.º ano dos Cursos Profissionais de Eletricidade e Mecatrónica",
    "pages": true,
