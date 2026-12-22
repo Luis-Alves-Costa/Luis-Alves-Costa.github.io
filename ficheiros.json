@@ -6,11 +6,14 @@
    "repo": "TIC-26-27.13-Inteligencia-Artificial-na-Educacao",
    "descricao": "TIC 26/27.13 - Inteligência Artificial na Educação · Instrumentos HTML5 (Avaliação TED Talk · P5 Probabilidade)",
    "pages": true,
-   "atualizado": "2026-12-21",
+   "atualizado": "2026-12-22",
    "ficheiros": [
     "index.html",
+    "socorros/index.html",
     "Avaliacao_TED_Talk_Probabilidade.html",
-    "Lexico_P5_Probabilidade_Sonia_Silva.html"
+    "Lexico_P5_Probabilidade_Sonia_Silva.html",
+    "Primeiros ou últimos socorros - com vozes.html",
+    "Primeiros-ou-ultimos-socorros.html"
    ]
   },
   {
