@@ -1,7 +1,34 @@
 {
- "gerado": "2026-12-21",
+ "gerado": "2026-12-22",
  "dono": "Luis-Alves-Costa",
  "repositorios": [
+  {
+   "repo": "TIC-26-27.13-Inteligencia-Artificial-na-Educacao",
+   "descricao": "TIC 26/27.13 - Inteligência Artificial na Educação · Instrumentos HTML5 (Avaliação TED Talk · P5 Probabilidade)",
+   "pages": true,
+   "atualizado": "2026-12-21",
+   "ficheiros": [
+    "index.html",
+    "Avaliacao_TED_Talk_Probabilidade.html",
+    "Lexico_P5_Probabilidade_Sonia_Silva.html"
+   ]
+  },
+  {
+   "repo": "tutoriais",
+   "descricao": "Guiões de trabalho em Inteligência Aumentada",
+   "pages": true,
+   "atualizado": "2026-12-21",
+   "ficheiros": [
+    "index.html",
+    "A_Andreia_ja_sabe_fazer_sozinha_final.html",
+    "A_Sonia_ja_sabe_fazer_sozinha.html",
+    "Do ficheiro ao site_ publicar no GitHub — guia visual.html",
+    "instalar-o-claude-guia-visual.html",
+    "Programar o site no Classroom — guia visual.html",
+    "Tutoriais_Claude_Andreia_Laura_Sonia.html",
+    "Tutorial-Wolfram-Demonstrations.html"
+   ]
+  },
   {
    "repo": "Natal",
    "descricao": "Mãozinhas de Natal: piano animado com som de celesta (versão de Natal e versão da formação TIC 26/27.13)",
@@ -64,21 +91,6 @@
    ]
   },
   {
-   "repo": "tutoriais",
-   "descricao": "Guiões de trabalho em Inteligência Aumentada",
-   "pages": true,
-   "atualizado": "2026-12-13",
-   "ficheiros": [
-    "index.html",
-    "A_Andreia_ja_sabe_fazer_sozinha_final.html",
-    "A_Sonia_ja_sabe_fazer_sozinha.html",
-    "Do ficheiro ao site_ publicar no GitHub — guia visual.html",
-    "instalar-o-claude-guia-visual.html",
-    "Programar o site no Classroom — guia visual.html",
-    "Tutorial-Wolfram-Demonstrations.html"
-   ]
-  },
-  {
    "repo": "coruja-de-durer",
    "descricao": "A coruja de Dürer — Observar corujas em Portugal · Prof. Luís Alves da Costa · ESMP",
    "pages": true,
@@ -94,16 +106,6 @@
    "pages": false,
    "atualizado": "2026-12-13",
    "ficheiros": []
-  },
-  {
-   "repo": "TIC-26-27.13-Inteligencia-Artificial-na-Educacao",
-   "descricao": "TIC 26/27.13 - Inteligência Artificial na Educação · Instrumentos HTML5 (Avaliação TED Talk · P5 Probabilidade)",
-   "pages": true,
-   "atualizado": "2026-12-11",
-   "ficheiros": [
-    "index.html",
-    "Avaliacao_TED_Talk_Probabilidade.html"
-   ]
   },
   {
    "repo": "Projeto-Fisica",
