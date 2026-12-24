@@ -84,7 +84,20 @@ const GRUPOS = {
   "De-Natura-Sonoris": ["Projetos", "--rosa"],
   "Projeto-Fisica":    ["Projetos", "--rosa"],
 };
-const grupoDe = r => GRUPOS[r] || ["Outros", "--cinza"];
+// Sites alojados no Netlify. O Netlify não dá uma lista pública: um site novo tem de ser acrescentado aqui.
+const NETLIFY = [
+  {"repo":"Avaliação Invertida: projeto final","site":"https://projeto-final-avaliacao-invertida-2026.netlify.app/","descricao":"Entre Determinismo e Probabilidade · Formação TIC 26/27.13 · Projeto de grupo","pages":true,"atualizado":"2026-12-21","ficheiros":["index.html"],"grupo":"Formação e tutoriais"},
+  {"repo":"Secção de ouro","site":"https://seccao-de-ouro.netlify.app/","descricao":"Construções geométricas","pages":true,"atualizado":"2026-10-31","ficheiros":["index.html"],"grupo":"Arte e Matemática"},
+  {"repo":"José Escada: células dobradas em 3D","site":"https://joseescada.netlify.app/","descricao":"As células dobradas, em três dimensões","pages":true,"atualizado":"2026-10-30","ficheiros":["index.html"],"grupo":"Arte e Matemática"},
+  {"repo":"Atratores estranhos: cinco gestos","site":"https://atratores.netlify.app/","descricao":"Atratores estranhos, desenhados em cinco gestos","pages":true,"atualizado":"2026-10-29","ficheiros":["index.html"],"grupo":"Arte e Matemática"},
+  {"repo":"Magritte: A reprodução proibida","site":"https://homotetia.netlify.app/","descricao":"Homotetia no quadro de René Magritte (1937)","pages":true,"atualizado":"2026-10-28","ficheiros":["index.html"],"grupo":"Arte e Matemática"},
+  {"repo":"Arte e Matemática: trabalhos do grupo","site":"https://arte-e-matematica-esmp-2026.netlify.app/","descricao":"Laura Ferreira, Luís Alves da Costa e Marcelo Costa · Formação PPD 26/27.03","pages":true,"atualizado":"2026-10-27","ficheiros":["index.html","obras/relacao-9-10-almada","obras/ponto-bauhutte-almada","obras/rosacea-amiens","obras/poligonos-regua-compasso","obras/dodecaedro-elastico","obras/atrator-de-hansen"],"grupo":"Arte e Matemática","nomes":{"obras/relacao-9-10-almada":"A relação 9/10","obras/ponto-bauhutte-almada":"Ponto de Bauhütte","obras/rosacea-amiens":"Rosácea de Amiens","obras/poligonos-regua-compasso":"Polígonos com régua e compasso","obras/dodecaedro-elastico":"Dodecaedro fechado por elástico","obras/atrator-de-hansen":"Atrator de Hansen"}},
+  {"repo":"Arte e Matemática: Luís Alves da Costa","site":"https://luisalvesdacosta-arte-matematica-2026.netlify.app/","descricao":"Trabalhos interativos da formação PPD 26/27.03","pages":true,"atualizado":"2026-10-27","ficheiros":["index.html","mosaico-alhambra","coral-rotacao-90","coral-ate-ao-limite","coral-superficie-ondulada","coral-buraco-negro","anamorfose-albers","vortice-quadrado-op-art","holocracia-e-redencao","marcador-arte-2026","atrator-do-gesto","anta-de-antelos","serif-sans-serif-replicas","serif-sans-serif-poupancas"],"grupo":"Arte e Matemática","nomes":{"mosaico-alhambra":"Mosaico da Alhambra","coral-rotacao-90":"Coral manuelino — o módulo que roda","coral-ate-ao-limite":"Coral manuelino — até ao limite","coral-superficie-ondulada":"Coral manuelino — das margens para o centro","coral-buraco-negro":"Coral manuelino — buraco negro","anamorfose-albers":"Anamorfose à maneira de Albers","vortice-quadrado-op-art":"Vórtice quadrado","holocracia-e-redencao":"Holocracia & Redenção","marcador-arte-2026":"Marcador «arte 2026»","atrator-do-gesto":"Atrator do gesto","anta-de-antelos":"Anta de Antelos","serif-sans-serif-replicas":"Serif e sans serif — réplicas","serif-sans-serif-poupancas":"Serif e sans serif — poupanças de tinta"}}
+];
+const grupoDe = r => {
+  const n = NETLIFY.find(x => x.repo === r);
+  return n ? [n.grupo, n.grupo === "Arte e Matemática" ? "--rosa" : "--lilas"] : GRUPOS[r] || ["Outros", "--cinza"];
+};
 
 const $ = id => document.getElementById(id);
 const segmentos = location.pathname.split("/").filter(Boolean);
@@ -116,18 +129,18 @@ function desenhar(){
     // na página de um repositório não se lista a própria página inicial
     let fich = r.ficheiros.filter(c => !(repoAtual && /^index\.html?$/i.test(c)));
     const bateRepo = !termo || norm(r.repo + " " + r.descricao + " " + grupo).includes(termo);
-    if (termo && !bateRepo) fich = fich.filter(c => norm(c).includes(termo));
+    if (termo && !bateRepo) fich = fich.filter(c => norm(c + " " + (r.nomes && r.nomes[c] || "")).includes(termo));
     if (termo && !bateRepo && !fich.length) continue;
     const itens = fich.map(c => {
-      const {nome, pasta} = nomeBonito(c);
-      const u = urlDe(r.repo, c);
+      const {nome, pasta} = r.nomes && r.nomes[c] ? {nome: r.nomes[c], pasta: ""} : nomeBonito(c);
+      const u = r.site ? r.site + c.replace(/^index\.html$/, "") : urlDe(r.repo, c);
       return `<li><a class="f" href="${u}" target="_blank" rel="noopener">${esc(nome)}${pasta ? `<small>${esc(pasta)}</small>` : ""}</a>
               <button class="copiar" data-url="${u}" title="Copiar a ligação (para o Classroom)">Copiar ligação</button></li>`;
     }).join("");
     html += `<section class="repo">
       <div class="repo-cab">
         <span class="etiqueta" style="background:var(${cor})">${esc(grupo)}</span>
-        <h2><a href="${location.origin}/${encodeURIComponent(r.repo)}/">${esc(r.repo)}</a></h2>
+        <h2><a href="${r.site || `${location.origin}/${encodeURIComponent(r.repo)}/`}">${esc(r.repo)}</a></h2>
         <p class="desc">${esc(r.descricao)}</p>
         <div class="meta">${fich.length} ficheiro${fich.length === 1 ? "" : "s"} · atualizado a ${dataPT(r.atualizado)}</div>
         ${r.pages ? "" : `<div class="aviso">Este repositório ainda não está publicado no GitHub Pages: as ligações vão dar erro até se ativar.</div>`}
@@ -168,7 +181,7 @@ async function aoVivo(j){
     .sort((a, b) => (b.pushed_at || "").localeCompare(a.pushed_at || ""));
   const antigos = new Map((j.repositorios || []).map(r => [r.repo, r]));
   const chave = c => [c.split("/").pop().toLowerCase() === "index.html" ? 0 : 1, c.toLowerCase()];
-  dados = await Promise.all(repos.map(async r => {
+  const novos = await Promise.all(repos.map(async r => {
     const a = antigos.get(r.name), dia = (r.pushed_at || "").slice(0, 10);
     let ficheiros = a ? a.ficheiros : [];
     if (!a || dia !== a.atualizado || dia >= j.gerado){
@@ -180,6 +193,7 @@ async function aoVivo(j){
     }
     return {repo: r.name, descricao: r.description || "", pages: r.has_pages, atualizado: dia, ficheiros};
   }));
+  dados = [...novos, ...NETLIFY];
   $("rodape").textContent = "Lista atualizada agora mesmo, diretamente do GitHub.";
   chips(); desenhar();
 }
@@ -187,7 +201,7 @@ async function aoVivo(j){
 fetch("/ficheiros.json", {cache: "no-cache"})
   .then(r => r.json())
   .then(j => {
-    dados = j.repositorios || [];
+    dados = [...(j.repositorios || []), ...NETLIFY];
     if (repoAtual){
       const r = dados.find(x => x.repo === repoAtual);
       $("titulo").textContent = r ? (r.descricao || r.repo) : repoAtual;
