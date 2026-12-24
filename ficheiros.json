@@ -3,6 +3,15 @@
  "dono": "Luis-Alves-Costa",
  "repositorios": [
   {
+   "repo": "nuvens",
+   "descricao": "Ler o céu: as dez nuvens — página interativa de Meteorologia",
+   "pages": true,
+   "atualizado": "2026-12-24",
+   "ficheiros": [
+    "index.html"
+   ]
+  },
+  {
    "repo": "TIC-26-27.13-Inteligencia-Artificial-na-Educacao",
    "descricao": "TIC 26/27.13 - Inteligência Artificial na Educação · Instrumentos HTML5 (Avaliação TED Talk · P5 Probabilidade)",
    "pages": true,
