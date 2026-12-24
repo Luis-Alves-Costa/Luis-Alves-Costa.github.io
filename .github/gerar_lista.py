@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
-"""Gera ficheiros.json com todos os ficheiros HTML publicados nos repositórios
+"""Gera ficheiros.json com todos os materiais (HTML, PDF, Word, etc.) publicados nos repositórios
 públicos do dono deste site. Corre no GitHub Actions (de hora a hora)."""
 import datetime
 import json
 import os
+import re
 import urllib.request
 
 DONO = os.environ.get("GITHUB_REPOSITORY_OWNER", "Luis-Alves-Costa")
 TOKEN = os.environ.get("GH_TOKEN", "")
 ESTE_REPO = os.environ.get("GITHUB_REPOSITORY", "").split("/")[-1].lower()
+
+# Tipos de ficheiro que entram no índice geral (a mesma lista está no index.html)
+MATERIAL = re.compile(r"\.(html?|pdf|docx?|pptx?|xlsx?|od[tsp]|csv|epub|ggb|nb|cdf|mp4|zip)$", re.I)
 
 
 def api(caminho):
@@ -31,7 +35,7 @@ for r in sorted(repos, key=lambda x: x["pushed_at"] or "", reverse=True):
     except Exception:
         caminhos = []
     html = sorted(
-        (c for c in caminhos if c.lower().endswith((".html", ".htm"))),
+        (c for c in caminhos if MATERIAL.search(c)),
         key=lambda c: (c.split("/")[-1].lower() != "index.html", c.lower()),
     )
     saida.append({
@@ -48,4 +52,4 @@ json.dump(
     ensure_ascii=False,
     indent=1,
 )
-print(f"{len(saida)} repositórios, {sum(len(x['ficheiros']) for x in saida)} ficheiros HTML")
+print(f"{len(saida)} repositórios, {sum(len(x['ficheiros']) for x in saida)} ficheiros")
