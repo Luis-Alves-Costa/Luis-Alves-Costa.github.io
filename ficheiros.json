@@ -3,19 +3,10 @@
  "dono": "Luis-Alves-Costa",
  "repositorios": [
   {
-   "repo": "nuvens",
-   "descricao": "Ler o céu: as dez nuvens — página interativa de Meteorologia",
-   "pages": true,
-   "atualizado": "2026-12-24",
-   "ficheiros": [
-    "index.html"
-   ]
-  },
-  {
    "repo": "TIC-26-27.13-Inteligencia-Artificial-na-Educacao",
    "descricao": "TIC 26/27.13 - Inteligência Artificial na Educação · Instrumentos HTML5 (Avaliação TED Talk · P5 Probabilidade)",
    "pages": true,
-   "atualizado": "2026-12-22",
+   "atualizado": "2026-12-24",
    "ficheiros": [
     "index.html",
     "socorros/index.html",
@@ -26,36 +17,20 @@
    ]
   },
   {
-   "repo": "tutoriais",
-   "descricao": "Guiões de trabalho em Inteligência Aumentada",
+   "repo": "Projeto-Fisica",
+   "descricao": "Modelos de Física Química",
    "pages": true,
-   "atualizado": "2026-12-21",
+   "atualizado": "2026-12-24",
    "ficheiros": [
     "index.html",
-    "A_Andreia_ja_sabe_fazer_sozinha_final.html",
-    "A_Sonia_ja_sabe_fazer_sozinha.html",
-    "Do ficheiro ao site_ publicar no GitHub — guia visual.html",
-    "instalar-o-claude-guia-visual.html",
-    "Programar o site no Classroom — guia visual.html",
-    "Tutoriais_Claude_Andreia_Laura_Sonia.html",
-    "Tutorial-Wolfram-Demonstrations.html"
-   ]
-  },
-  {
-   "repo": "Natal",
-   "descricao": "Mãozinhas de Natal: piano animado com som de celesta (versão de Natal e versão da formação TIC 26/27.13)",
-   "pages": true,
-   "atualizado": "2026-12-21",
-   "ficheiros": [
-    "index.html",
-    "formacao.html"
+    "bengalas-centro-de-massa-Andreia.html"
    ]
   },
   {
    "repo": "12-PIE-PMA",
    "descricao": "Turma 12.º ano dos Cursos Profissionais de Eletricidade e Mecatrónica",
    "pages": true,
-   "atualizado": "2026-12-18",
+   "atualizado": "2026-12-24",
    "ficheiros": [
     "index.html",
     "Flash_Consentimento_EE_12PIE-PMA.html",
@@ -74,21 +49,79 @@
    ]
   },
   {
-   "repo": "Avaliacao-Geral",
-   "descricao": "Grelha de Avaliação",
-   "pages": false,
-   "atualizado": "2026-12-14",
+   "repo": "11PMA-PMM",
+   "descricao": "11.º ano dos Cursos Profissionais de Mecatrónica Automóvel e Mecatrónica de Motociclos",
+   "pages": true,
+   "atualizado": "2026-12-24",
    "ficheiros": [
-    "Mapa_Curricular_Avaliacao_ESMP_7.html"
+    "index.html",
+    "A_chinchila_independente_e_a_montanha_das_funcoes.html",
+    "Flash_Consentimento_EE_11PMA-PMM.html",
+    "Flash_Leitura_Lexical_11PMA-PMM.html",
+    "Léxico – Generalidades sobre Funções – 4Linguas.html",
+    "P4_Aula2_Lexico_Funcoes.html",
+    "P4_Aula2_MiniTeste_Funcoes.html",
+    "P4_Aula2_Plano_de_Aula.html",
+    "P4_Aula2_Texto_Apoio_Zeros_Monotonia.html",
+    "P4_MiniTeste_Funcoes.html",
+    "P4_Texto_Apoio_Funcoes.html",
+    "Prova_P4_Lexico_Generalidades_Funcoes.html",
+    "Teste_P3_Geometria_Analitica.html"
+   ]
+  },
+  {
+   "repo": "tutoriais",
+   "descricao": "Guiões de trabalho em Inteligência Aumentada",
+   "pages": true,
+   "atualizado": "2026-12-24",
+   "ficheiros": [
+    "index.html",
+    "A_Andreia_ja_sabe_fazer_sozinha_final.html",
+    "A_Sonia_ja_sabe_fazer_sozinha.html",
+    "Do ficheiro ao site_ publicar no GitHub — guia visual.html",
+    "instalar-o-claude-guia-visual.html",
+    "Programar o site no Classroom — guia visual.html",
+    "Tutoriais_Claude_Andreia_Laura_Sonia.html",
+    "Tutorial-Wolfram-Demonstrations.html"
    ]
   },
   {
    "repo": "Avaliacao",
-   "descricao": "",
-   "pages": false,
-   "atualizado": "2026-12-14",
+   "descricao": "Mapa Curricular e de Avaliação · ESMP",
+   "pages": true,
+   "atualizado": "2026-12-24",
    "ficheiros": [
+    "index.html",
     "Mapa_Curricular_Avaliacao_ESMP_7.html"
+   ]
+  },
+  {
+   "repo": "Avaliacao-Geral",
+   "descricao": "Grelha de Avaliação",
+   "pages": true,
+   "atualizado": "2026-12-24",
+   "ficheiros": [
+    "index.html",
+    "Mapa_Curricular_Avaliacao_ESMP_7.html"
+   ]
+  },
+  {
+   "repo": "nuvens",
+   "descricao": "Ler o céu: as dez nuvens — página interativa de Meteorologia",
+   "pages": true,
+   "atualizado": "2026-12-24",
+   "ficheiros": [
+    "index.html"
+   ]
+  },
+  {
+   "repo": "Natal",
+   "descricao": "Mãozinhas de Natal: piano animado com som de celesta (versão de Natal e versão da formação TIC 26/27.13)",
+   "pages": true,
+   "atualizado": "2026-12-21",
+   "ficheiros": [
+    "index.html",
+    "formacao.html"
    ]
   },
   {
@@ -110,44 +143,6 @@
    "ficheiros": [
     "index.html",
     "A coruja de Dürer — Observar corujas em Portugal.html"
-   ]
-  },
-  {
-   "repo": "coruja-das-torres",
-   "descricao": "Projeto de observação da espécie ameaçada da \"Coruja das Torres\"",
-   "pages": false,
-   "atualizado": "2026-12-13",
-   "ficheiros": []
-  },
-  {
-   "repo": "Projeto-Fisica",
-   "descricao": "Modelos de Física Química",
-   "pages": true,
-   "atualizado": "2026-12-11",
-   "ficheiros": [
-    "index.html",
-    "bengalas-centro-de-massa-Andreia.html"
-   ]
-  },
-  {
-   "repo": "11PMA-PMM",
-   "descricao": "11.º ano dos cursos profissionais de Mecatrónica Automóvel e Mecatrónica de Motocilcos",
-   "pages": true,
-   "atualizado": "2026-12-11",
-   "ficheiros": [
-    "index.html",
-    "A_chinchila_independente_e_a_montanha_das_funcoes.html",
-    "Flash_Consentimento_EE_11PMA-PMM.html",
-    "Flash_Leitura_Lexical_11PMA-PMM.html",
-    "Léxico – Generalidades sobre Funções – 4Linguas.html",
-    "P4_Aula2_Lexico_Funcoes.html",
-    "P4_Aula2_MiniTeste_Funcoes.html",
-    "P4_Aula2_Plano_de_Aula.html",
-    "P4_Aula2_Texto_Apoio_Zeros_Monotonia.html",
-    "P4_MiniTeste_Funcoes.html",
-    "P4_Texto_Apoio_Funcoes.html",
-    "Prova_P4_Lexico_Generalidades_Funcoes.html",
-    "Teste_P3_Geometria_Analitica.html"
    ]
   },
   {
