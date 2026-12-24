@@ -99,6 +99,76 @@ const grupoDe = r => {
   return n ? [n.grupo, n.grupo === "Arte e Matemática" ? "--rosa" : "--lilas"] : GRUPOS[r] || ["Outros", "--cinza"];
 };
 
+// Nomes que se leem no índice. Não alteram os ficheiros nem os endereços.
+// Um ficheiro que não esteja aqui aparece com o nome que tem no GitHub.
+const TITULOS = {
+ "TIC-26-27.13-Inteligencia-Artificial-na-Educacao/socorros/index.html": "Primeiros ou últimos socorros?",
+ "TIC-26-27.13-Inteligencia-Artificial-na-Educacao/Primeiros ou últimos socorros - com vozes.html": "Primeiros ou últimos socorros? (segundo endereço)",
+ "TIC-26-27.13-Inteligencia-Artificial-na-Educacao/Primeiros-ou-ultimos-socorros.html": "Primeiros ou últimos socorros? (terceiro endereço)",
+ "TIC-26-27.13-Inteligencia-Artificial-na-Educacao/Avaliacao_TED_Talk_Probabilidade.html": "Avaliação: O teu TED Talk de Probabilidade",
+ "TIC-26-27.13-Inteligencia-Artificial-na-Educacao/Lexico_P5_Probabilidade_Sonia_Silva.html": "Léxico P5: Probabilidade (Sónia Silva)",
+ "Projeto-Fisica/bengalas-centro-de-massa-Andreia.html": "Bengalas e centro de massa (Andreia)",
+ "12-PIE-PMA/Flash_Consentimento_EE_12PIE-PMA.html": "Projeto Flash: consentimento do encarregado de educação (12.º)",
+ "12-PIE-PMA/Flash_Leitura_Lexical_12PIE-PMA.html": "Projeto Flash: A tua voz na Matemática (12.º)",
+ "12-PIE-PMA/Lexico_P5_Probabilidade.html": "P5 · Léxico: Probabilidade",
+ "12-PIE-PMA/modelo_cabecalho_Matematica_PIE-PMA.html": "Modelo de cabeçalho: Matemática PIE-PMA",
+ "12-PIE-PMA/P5_Dificuldades.html": "P5 · Probabilidade: As minhas dificuldades",
+ "12-PIE-PMA/P6_Da_Taxa_Media_a_Derivada.html": "P6 · Da taxa média à derivada",
+ "12-PIE-PMA/P6_MiniTeste_Taxa_Media_Variacao.html": "P6 · Mini-teste: Taxa média de variação",
+ "12-PIE-PMA/P6_Texto_Apoio_Taxa_Media_Variacao.html": "P6 · Texto de apoio: Taxa média de variação",
+ "12-PIE-PMA/P6_TVI_Glossario.html": "P6 · Glossário: Da taxa média à taxa instantânea",
+ "12-PIE-PMA/P6_TVI_MiniTeste.html": "P6 · Mini-teste: Da taxa média à taxa instantânea",
+ "12-PIE-PMA/P6_TVI_Texto_Apoio.html": "P6 · Texto de apoio: Da taxa média à taxa instantânea",
+ "12-PIE-PMA/ProForma_Carimbo_Selo_LAC.html": "Pró-forma: carimbo de autoria e selo holográfico",
+ "12-PIE-PMA/Teste_Probabilidade_12PIE-PMA.html": "P5 · Teste por níveis: Probabilidade",
+ "11PMA-PMM/A_chinchila_independente_e_a_montanha_das_funcoes.html": "P4 · A chinchila independente e a montanha das funções",
+ "11PMA-PMM/Flash_Consentimento_EE_11PMA-PMM.html": "Projeto Flash: consentimento do encarregado de educação (11.º)",
+ "11PMA-PMM/Flash_Leitura_Lexical_11PMA-PMM.html": "Projeto Flash: A tua voz na Matemática (11.º)",
+ "11PMA-PMM/Léxico – Generalidades sobre Funções – 4Linguas.html": "P4 · Léxico: Generalidades sobre Funções (4 línguas)",
+ "11PMA-PMM/P4_Aula2_Lexico_Funcoes.html": "P4 · Aula 2 · Léxico: Funções",
+ "11PMA-PMM/P4_Aula2_MiniTeste_Funcoes.html": "P4 · Aula 2 · Mini-teste: Funções",
+ "11PMA-PMM/P4_Aula2_Plano_de_Aula.html": "P4 · Aula 2 · Plano de aula",
+ "11PMA-PMM/P4_Aula2_Texto_Apoio_Zeros_Monotonia.html": "P4 · Aula 2 · Texto de apoio: Zeros e monotonia",
+ "11PMA-PMM/P4_MiniTeste_Funcoes.html": "P4 · Mini-teste: Funções",
+ "11PMA-PMM/P4_Texto_Apoio_Funcoes.html": "P4 · Texto de apoio: Funções",
+ "11PMA-PMM/Prova_P4_Lexico_Generalidades_Funcoes.html": "P4 · Prova do léxico: Generalidades sobre Funções",
+ "11PMA-PMM/Teste_P3_Geometria_Analitica.html": "P3 · Teste por níveis: Geometria Analítica",
+ "tutoriais/A_Andreia_ja_sabe_fazer_sozinha_final.html": "A Andreia já sabe fazer sozinha",
+ "tutoriais/A_Sonia_ja_sabe_fazer_sozinha.html": "A Sónia já sabe fazer sozinha",
+ "tutoriais/Do ficheiro ao site_ publicar no GitHub — guia visual.html": "Do ficheiro ao site: publicar no GitHub (guia visual)",
+ "tutoriais/instalar-o-claude-guia-visual.html": "Instalar o Claude (guia visual)",
+ "tutoriais/Programar o site no Classroom — guia visual.html": "Programar o site no Classroom (guia visual)",
+ "tutoriais/Tutoriais_Claude_Andreia_Laura_Sonia.html": "Já sabem fazer sozinhas: três tutoriais do Claude",
+ "tutoriais/Tutorial-Wolfram-Demonstrations.html": "Tutorial: Wolfram Demonstrations em Matemática",
+ "Avaliacao/Mapa_Curricular_Avaliacao_ESMP_7.html": "Mapa Curricular e de Avaliação (cópia)",
+ "Avaliacao-Geral/Mapa_Curricular_Avaliacao_ESMP_7.html": "Mapa Curricular e de Avaliação",
+ "nuvens/index.html": "Ler o céu: as dez nuvens",
+ "Natal/index.html": "Mãozinhas de Natal",
+ "Natal/formacao.html": "Mãozinhas de Natal (versão da formação)",
+ "Filosofia-em-Portugal/Azevedo Fortes — Un projet cartesien-9-dezembro.html": "Azevedo Fortes — Un projet cartésien",
+ "Filosofia-em-Portugal/Matias Aires — Convergencias.html": "Matias Aires — Convergências",
+ "coruja-de-durer/index.html": "A coruja de Dürer (endereço curto)",
+ "UFCD7-STC7/index.html": "Formas de Pensamento e Critérios de Validação (página inicial)",
+ "UFCD7-STC7/STC7_EFA_Introducao.html": "Formas de Pensamento e Critérios de Validação (introdução)",
+ "UFCD7-STC7/cartao_digital_formando_rvcc_classroom.html": "Cartão Digital do Formando (RVCC)",
+ "UFCD7-STC7/modelo_padrao_curso_EFA_cabecalho.html": "Modelo de cabeçalho: curso EFA",
+ "UFCD7-STC7/MT-STC7DR4-20261107-LEISMODE.html": "Mini-teste: Leis e Modelos Científicos",
+ "UFCD7-STC7/quiz-pensamentos_1.html": "Que tipo de pensamento é este?",
+ "UFCD7-STC7/referencial-STC7.html": "Referencial da STC7",
+ "UFCD7-STC7/Saberes_fundamentais_e_Futebol.html": "Quadro do clube: Saberes Fundamentais e Futebol",
+ "UFCD7-STC7/saberes_fundamentais_&_futebol.html": "Quadro do clube: Saberes Fundamentais e Futebol (cópia)",
+ "UFCD7-STC7/tipos_de_pensamento_2.html": "Como pensas quando o momento aperta?",
+ "UFCD7-STC7/UFCD7_Criterios_de_Divisibilidade.html": "Critérios de divisibilidade",
+ "UFCD7-STC7/UFCD7_Numeros_Primos_Atomos.html": "Números primos: os átomos dos números",
+ "UFCD7-STC7/UFCD7_Numeros_Primos_e_Encriptacao.html": "Números primos e encriptação",
+ "UFCD7-STC7/UFCD7_Problemas_de_Fermi.html": "Problemas de Fermi",
+ "turma-pie-pma/index.html": "Avaliação: O teu TED Talk de Probabilidade",
+ "turma-pie-pma/TIC 26-27.13 - Inteligência Artificial na Educação/Avaliacao_TED_Talk_Probabilidade.html": "Avaliação: O seu TED Talk de Probabilidade (tratamento formal)",
+ "De-Natura-Sonoris/index.html": "Prokofiev, Finale (endereço curto)",
+ "De-Natura-Sonoris/Prokofiev_Finale_Maos_v7_leve.html": "Prokofiev, Concerto n.º 3, Finale: mãos virtuais ao piano"
+};
+const tituloDe = (r, c) => (r.nomes && r.nomes[c]) || TITULOS[(r.repo + "/" + c).normalize("NFC")] || "";
+
 const $ = id => document.getElementById(id);
 const segmentos = location.pathname.split("/").filter(Boolean);
 // Em luis-alves-costa.github.io/ → todos; em luis-alves-costa.github.io/REPO/ → só esse repositório
@@ -129,10 +199,10 @@ function desenhar(){
     // na página de um repositório não se lista a própria página inicial
     let fich = r.ficheiros.filter(c => !(repoAtual && /^index\.html?$/i.test(c)));
     const bateRepo = !termo || norm(r.repo + " " + r.descricao + " " + grupo).includes(termo);
-    if (termo && !bateRepo) fich = fich.filter(c => norm(c + " " + (r.nomes && r.nomes[c] || "")).includes(termo));
+    if (termo && !bateRepo) fich = fich.filter(c => norm(c + " " + tituloDe(r, c)).includes(termo));
     if (termo && !bateRepo && !fich.length) continue;
     const itens = fich.map(c => {
-      const {nome, pasta} = r.nomes && r.nomes[c] ? {nome: r.nomes[c], pasta: ""} : nomeBonito(c);
+      const {nome, pasta} = tituloDe(r, c) ? {nome: tituloDe(r, c), pasta: ""} : nomeBonito(c);
       const u = r.site ? r.site + c.replace(/^index\.html$/, "") : urlDe(r.repo, c);
       return `<li><a class="f" href="${u}" target="_blank" rel="noopener">${esc(nome)}${pasta ? `<small>${esc(pasta)}</small>` : ""}</a>
               <button class="copiar" data-url="${u}" title="Copiar a ligação (para o Classroom)">Copiar ligação</button></li>`;
