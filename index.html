@@ -155,6 +155,32 @@ $("grelha").addEventListener("click", async e => {
   $("toast").classList.add("ver"); setTimeout(() => $("toast").classList.remove("ver"), 1400);
 });
 
+// Consulta ao vivo: ao abrir o índice, junta já o que foi publicado depois da última lista automática.
+// Se o GitHub não responder (ou atingir o limite de consultas), fica a lista de ficheiros.json.
+async function aoVivo(j){
+  const DONO = "Luis-Alves-Costa", ESTE = "luis-alves-costa.github.io", API = "https://api.github.com";
+  const pedir = async u => { const r = await fetch(API + u); if (!r.ok) throw new Error(r.status); return r.json(); };
+  const repos = (await pedir("/users/" + DONO + "/repos?per_page=100&type=owner&sort=pushed"))
+    .filter(r => !r.private && r.name.toLowerCase() !== ESTE)
+    .sort((a, b) => (b.pushed_at || "").localeCompare(a.pushed_at || ""));
+  const antigos = new Map((j.repositorios || []).map(r => [r.repo, r]));
+  const chave = c => [c.split("/").pop().toLowerCase() === "index.html" ? 0 : 1, c.toLowerCase()];
+  dados = await Promise.all(repos.map(async r => {
+    const a = antigos.get(r.name), dia = (r.pushed_at || "").slice(0, 10);
+    let ficheiros = a ? a.ficheiros : [];
+    if (!a || dia !== a.atualizado || dia >= j.gerado){
+      try {
+        const t = await pedir("/repos/" + DONO + "/" + encodeURIComponent(r.name) + "/git/trees/" + encodeURIComponent(r.default_branch) + "?recursive=1");
+        ficheiros = t.tree.filter(f => f.type === "blob" && /\.html?$/i.test(f.path)).map(f => f.path)
+          .sort((x, y) => { const p = chave(x), q = chave(y); return p[0] - q[0] || (p[1] < q[1] ? -1 : p[1] > q[1] ? 1 : 0); });
+      } catch (e) {}
+    }
+    return {repo: r.name, descricao: r.description || "", pages: r.has_pages, atualizado: dia, ficheiros};
+  }));
+  $("rodape").textContent = "Lista atualizada agora mesmo, diretamente do GitHub.";
+  chips(); desenhar();
+}
+
 fetch("/ficheiros.json", {cache: "no-cache"})
   .then(r => r.json())
   .then(j => {
@@ -168,6 +194,7 @@ fetch("/ficheiros.json", {cache: "no-cache"})
     }
     $("rodape").textContent = `Lista atualizada automaticamente a ${dataPT(j.gerado)}.`;
     chips(); desenhar();
+    aoVivo(j).catch(() => {});
   })
   .catch(() => { $("grelha").innerHTML = `<div class="vazio">Não foi possível carregar a lista de materiais. Tenta recarregar a página.</div>`; });
 </script>
