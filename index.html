@@ -155,6 +155,9 @@ $("grelha").addEventListener("click", async e => {
   $("toast").classList.add("ver"); setTimeout(() => $("toast").classList.remove("ver"), 1400);
 });
 
+// Tipos de ficheiro que entram no índice geral (a mesma lista está em .github/gerar_lista.py)
+const MATERIAL = /\.(html?|pdf|docx?|pptx?|xlsx?|od[tsp]|csv|epub|ggb|nb|cdf|mp4|zip)$/i;
+
 // Consulta ao vivo: ao abrir o índice, junta já o que foi publicado depois da última lista automática.
 // Se o GitHub não responder (ou atingir o limite de consultas), fica a lista de ficheiros.json.
 async function aoVivo(j){
@@ -171,7 +174,7 @@ async function aoVivo(j){
     if (!a || dia !== a.atualizado || dia >= j.gerado){
       try {
         const t = await pedir("/repos/" + DONO + "/" + encodeURIComponent(r.name) + "/git/trees/" + encodeURIComponent(r.default_branch) + "?recursive=1");
-        ficheiros = t.tree.filter(f => f.type === "blob" && /\.html?$/i.test(f.path)).map(f => f.path)
+        ficheiros = t.tree.filter(f => f.type === "blob" && MATERIAL.test(f.path)).map(f => f.path)
           .sort((x, y) => { const p = chave(x), q = chave(y); return p[0] - q[0] || (p[1] < q[1] ? -1 : p[1] > q[1] ? 1 : 0); });
       } catch (e) {}
     }
