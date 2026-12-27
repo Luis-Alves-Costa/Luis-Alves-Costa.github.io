@@ -3,6 +3,16 @@
  "dono": "Luis-Alves-Costa",
  "repositorios": [
   {
+   "repo": "Leibniz",
+   "descricao": "Leibniz: o infinito por dentro · mónadas, cálculo e máquina de calcular · Prof. Luís Alves da Costa",
+   "pages": true,
+   "atualizado": "2026-12-27",
+   "ficheiros": [
+    "index.html",
+    "maquina.html"
+   ]
+  },
+  {
    "repo": "TIC-26-27.13-Inteligencia-Artificial-na-Educacao",
    "descricao": "TIC 26/27.13 - Inteligência Artificial na Educação · Instrumentos HTML5 (Avaliação TED Talk · P5 Probabilidade)",
    "pages": true,
