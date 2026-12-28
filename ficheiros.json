@@ -3,6 +3,18 @@
  "dono": "Luis-Alves-Costa",
  "repositorios": [
   {
+   "repo": "De-Natura-Sonoris",
+   "descricao": "Prokofiev, Concerto n.º 3, Finale: mãos virtuais ao piano (uso escolar)",
+   "pages": true,
+   "atualizado": "2026-12-28",
+   "ficheiros": [
+    "index.html",
+    "laboratorio.html",
+    "maozinhas_natal.html",
+    "Prokofiev_Finale_Maos_v7_leve.html"
+   ]
+  },
+  {
    "repo": "Leibniz",
    "descricao": "Leibniz: o infinito por dentro · mónadas, cálculo e máquina de calcular · Prof. Luís Alves da Costa",
    "pages": true,
@@ -185,16 +197,6 @@
    "ficheiros": [
     "index.html",
     "TIC 26-27.13 - Inteligência Artificial na Educação/Avaliacao_TED_Talk_Probabilidade.html"
-   ]
-  },
-  {
-   "repo": "De-Natura-Sonoris",
-   "descricao": "Prokofiev, Concerto n.º 3, Finale: mãos virtuais ao piano (uso escolar)",
-   "pages": true,
-   "atualizado": "2026-11-27",
-   "ficheiros": [
-    "index.html",
-    "Prokofiev_Finale_Maos_v7_leve.html"
    ]
   }
  ]
